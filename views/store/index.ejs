@@ -1,0 +1,122 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="container homepage">
+
+        <!-- Welcome / Hero Section -->
+        <section class="page-heading homepage-heading">
+            <span class="dashboard-label">WELCOME TO BOOKMYSTAY</span>
+
+            <h1>Find a place you'll <span>love to stay.</span> 🏡</h1>
+
+            <p>
+                Discover comfortable homes, explore amazing stays,
+                and find the perfect place for your next journey.
+            </p>
+
+            <a href="/homes" class="primary-action homepage-explore-btn">
+                Explore All Homes
+            </a>
+        </section>
+
+        <!-- Registered Homes Section -->
+        <section class="homepage-homes-section">
+
+            <div class="section-heading homepage-section-heading">
+                <div>
+                    <h2>Discover Our Homes</h2>
+                    <p>Find your next home away from home.</p>
+                </div>
+
+                <a href="/homes" class="section-view-all">
+                    View All →
+                </a>
+            </div>
+
+            <% if (registeredHomes.length === 0) { %>
+
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <div class="empty-state-icon">🏡</div>
+
+                    <h3>No Homes Available Yet</h3>
+
+                    <p>
+                        Be the first to register a beautiful home
+                        and make someone's next trip memorable.
+                    </p>
+
+                    <a href="/host/add-home" class="primary-action">
+                        Add Your Home
+                    </a>
+                </div>
+
+            <% } else { %>
+
+                <!-- Property Grid -->
+                <div class="property-grid">
+
+                    <% registeredHomes.forEach(home => { %>
+
+                        <article class="property-card">
+
+                            <!-- Property Image -->
+                            <div class="property-image-wrapper">
+
+                                <img
+                                    class="property-image"
+                                    src="/<%= home.photo %>"
+                                    alt="<%= home.houseName %>"
+                                    loading="lazy"
+                                >
+
+                                <span class="home-badge">
+                                    Available
+                                </span>
+                            </div>
+
+                            <!-- Property Details -->
+                            <div class="property-content">
+
+                                <div class="property-title-row">
+                                    <h3><%= home.houseName %></h3>
+
+                                    <span class="property-rating">
+                                        ★ <%= home.rating %>
+                                    </span>
+                                </div>
+
+                                <p class="home-location">
+                                    📍 <%= home.location %>
+                                </p>
+
+                                <div class="property-price">
+                                    <strong>₹<%= home.price %></strong>
+                                    <span>/ night</span>
+                                </div>
+
+                                <a
+                                    href="/homes/<%= home._id %>"
+                                    class="property-view-btn"
+                                >
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+</body>
+</html>

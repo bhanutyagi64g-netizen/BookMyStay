@@ -1,0 +1,144 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="auth-page home-form-page">
+        <div class="auth-card home-form-card">
+
+            <!-- Form Header -->
+            <div class="auth-header">
+                <h1><%= editing ? "Edit Your Home" : "List Your Home" %> 🏡</h1>
+                <p>
+                    <%= editing
+                        ? "Update your property details to keep your listing fresh."
+                        : "Share your space and welcome guests to your home." %>
+                </p>
+            </div>
+
+            <!-- Add/Edit Home Form -->
+            <form
+                action="/host/<%= editing ? 'edit-home' : 'add-home' %>"
+                method="POST"
+                enctype="multipart/form-data"
+                class="auth-form"
+            >
+
+                <!-- Hidden Home ID -->
+                <% if (editing) { %>
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="<%= home._id %>"
+                    >
+                <% } %>
+
+                <!-- House Name -->
+                <div class="form-group">
+                    <label for="houseName">Property Name</label>
+                    <input
+                        type="text"
+                        id="houseName"
+                        name="houseName"
+                        value="<%= editing ? home.houseName : '' %>"
+                        placeholder="e.g. Cozy Mountain Retreat"
+                        required
+                    >
+                </div>
+
+                <!-- Price -->
+                <div class="form-group">
+                    <label for="price">Price Per Night (₹)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        value="<%= editing ? home.price : '' %>"
+                        placeholder="Enter price per night"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="location">Property Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="<%= editing ? home.location : '' %>"
+                        placeholder="City, area or address"
+                        required
+                    >
+                </div>
+
+                <!-- Rating -->
+                <div class="form-group">
+                    <label for="rating">Rating (0–5)</label>
+                    <input
+                        type="number"
+                        id="rating"
+                        name="rating"
+                        value="<%= editing ? home.rating : '' %>"
+                        placeholder="Enter rating"
+                        min="0"
+                        max="5"
+                        step="0.1"
+                        required
+                    >
+                    <small class="form-hint">Enter a value between 0 and 5.</small>
+                </div>
+
+                <!-- Photo -->
+                <div class="form-group photo-form-group">
+                    <label for="photo">Property Photo</label>
+
+                    <% if (editing && home.photo) { %>
+                        <div class="current-photo">
+                            <p>Current Photo</p>
+                            <img
+                                src="/<%= home.photo %>"
+                                alt="Current property photo"
+                                class="current-home-photo"
+                            >
+                        </div>
+                    <% } %>
+
+                    <input
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/jpeg, image/png, image/jpg"
+                    >
+
+                    <small class="form-hint">
+                        Upload a JPG or PNG image.
+                        <%= editing ? "Leave empty to keep your current photo." : "" %>
+                    </small>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Property Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Describe your property, amenities, atmosphere and what makes it special..."
+                    ><%= editing ? home.description : '' %></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="auth-btn home-submit-btn">
+                    <%= editing ? "Save Changes" : "List My Home" %>
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+</body>
+</html>

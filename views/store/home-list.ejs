@@ -1,0 +1,129 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="container homes-page">
+
+        <!-- Hero / Page Heading -->
+        <section class="page-heading homes-heading">
+            <span class="dashboard-label">FIND YOUR NEXT GETAWAY</span>
+
+            <h1>Find Your Perfect Stay <span>🏡</span></h1>
+
+            <p>
+                Discover comfortable places, explore unique stays,
+                and find your perfect home away from home.
+            </p>
+        </section>
+
+        <!-- Homes Section -->
+        <section class="homes-section">
+
+            <div class="section-heading homes-section-heading">
+                <div>
+                    <h2>Explore Available Homes</h2>
+                    <p>Discover places worth staying in.</p>
+                </div>
+
+                <span class="listing-count">
+                    <%= registeredHomes.length %>
+                    <%= registeredHomes.length === 1 ? 'Stay' : 'Stays' %>
+                </span>
+            </div>
+
+            <% if (registeredHomes.length === 0) { %>
+
+                <!-- Empty State -->
+                <div class="empty-state homes-empty">
+                    <div class="empty-state-icon">🏡</div>
+
+                    <h3>No Homes Available Yet</h3>
+
+                    <p>
+                        There are no homes listed at the moment.
+                        Be the first to share a beautiful stay!
+                    </p>
+
+                    <a href="/host/add-home" class="primary-action">
+                        Add Your Home
+                    </a>
+                </div>
+
+            <% } else { %>
+
+                <!-- Property Grid -->
+                <div class="property-grid">
+
+                    <% registeredHomes.forEach(home => { %>
+
+                        <article class="property-card">
+
+                            <!-- Property Image -->
+                            <div class="property-image-wrapper">
+
+                                <img
+                                    class="property-image"
+                                    src="/<%= home.photo %>"
+                                    alt="<%= home.houseName %>"
+                                    loading="lazy"
+                                >
+
+                                <span class="home-badge">
+                                    Available
+                                </span>
+
+                                <!-- Favourite Button -->
+                                <div class="property-favourite">
+                                    <%- include('../partials/favourite', { home: home }) %>
+                                </div>
+
+                            </div>
+
+                            <!-- Property Content -->
+                            <div class="property-content">
+
+                                <!-- Name and Rating -->
+                                <div class="property-title-row">
+                                    <h3><%= home.houseName %></h3>
+
+                                    <span class="property-rating">
+                                        ★ <%= home.rating %>
+                                    </span>
+                                </div>
+
+                                <!-- Location -->
+                                <p class="home-location">
+                                    📍 <%= home.location %>
+                                </p>
+
+                                <!-- Price -->
+                                <div class="property-price">
+                                    <strong>₹<%= home.price %></strong>
+                                    <span>/ night</span>
+                                </div>
+
+                                <!-- View Details -->
+                                <a
+                                    href="/homes/<%= home._id %>"
+                                    class="property-view-btn"
+                                >
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+</body>
+</html>

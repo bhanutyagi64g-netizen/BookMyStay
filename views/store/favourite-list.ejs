@@ -1,0 +1,130 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="container favourites-page">
+
+        <!-- Page Header -->
+        <section class="page-heading favourites-heading">
+            <span class="dashboard-label">YOUR COLLECTION</span>
+            <h1>Your Favourite Stays ❤️</h1>
+            <p>All the places you've saved for your next adventure.</p>
+        </section>
+
+        <!-- Favourites Section -->
+        <section class="favourites-section">
+
+            <div class="section-heading">
+                <h2>Saved Homes</h2>
+
+                <span class="listing-count">
+                    <%= favouriteHomes.length %>
+                    <%= favouriteHomes.length === 1 ? 'Home' : 'Homes' %>
+                </span>
+            </div>
+
+            <% if (favouriteHomes.length === 0) { %>
+
+                <!-- Empty State -->
+                <div class="empty-state favourites-empty">
+
+                    <div class="empty-state-icon">♡</div>
+
+                    <h3>Your Wishlist Is Empty</h3>
+
+                    <p>
+                        You haven't saved any homes yet.
+                        Explore beautiful places and save your favourites for later.
+                    </p>
+
+                    <a href="/homes" class="primary-action">
+                        Explore Homes
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <!-- Favourite Homes Grid -->
+                <div class="property-grid">
+
+                    <% favouriteHomes.forEach(home => { %>
+
+                        <article class="property-card">
+
+                            <!-- Property Image -->
+                            <div class="property-image-wrapper">
+
+                                <img
+                                    class="property-image"
+                                    src="/<%= home.photo %>"
+                                    alt="<%= home.houseName %>"
+                                    loading="lazy"
+                                >
+
+                                <span class="home-badge">
+                                    Saved
+                                </span>
+
+                            </div>
+
+                            <!-- Property Details -->
+                            <div class="property-content">
+
+                                <div class="property-title-row">
+                                    <h3><%= home.houseName %></h3>
+
+                                    <span class="property-rating">
+                                        ★ <%= home.rating %>
+                                    </span>
+                                </div>
+
+                                <p class="home-location">
+                                    📍 <%= home.location %>
+                                </p>
+
+                                <!-- Price -->
+                                <div class="property-price">
+                                    <strong>₹<%= home.price %></strong>
+                                    <span>/ night</span>
+                                </div>
+
+                                <!-- View Details -->
+                                <a
+                                    href="/homes/<%= home._id %>"
+                                    class="property-view-btn"
+                                >
+                                    View Details
+                                </a>
+
+                                <!-- Remove Favourite -->
+                                <form
+                                    action="/favourites/delete/<%= home._id %>"
+                                    method="POST"
+                                    class="remove-favourite-form"
+                                >
+                                    <button
+                                        type="submit"
+                                        class="remove-favourite-btn"
+                                    >
+                                        Remove from Favourites
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+</body>
+</html>

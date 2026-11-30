@@ -1,0 +1,16 @@
+<% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+
+    <div class="form-errors" role="alert">
+        <div class="form-errors-heading">
+            <span class="form-errors-icon">⚠</span>
+            <strong>Please fix the following:</strong>
+        </div>
+
+        <ul class="form-errors-list">
+            <% errors.forEach(function(error) { %>
+                <li><%= error.msg %></li>
+            <% }); %>
+        </ul>
+    </div>
+
+<% } %>

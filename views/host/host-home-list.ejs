@@ -1,0 +1,135 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+
+    <main class="host-dashboard container">
+
+        <!-- Dashboard Header -->
+        <section class="page-heading host-heading">
+            <div>
+                <span class="dashboard-label">HOST DASHBOARD</span>
+                <h1>Your Properties 🏡</h1>
+                <p>Manage your listings, update details and keep your properties up to date.</p>
+            </div>
+
+            <a href="/host/add-home" class="primary-action">
+                + Add New Home
+            </a>
+        </section>
+
+        <!-- Registered Homes Section -->
+        <section class="host-listings-section">
+
+            <div class="section-heading">
+                <h2>Your Listings</h2>
+                <span class="listing-count">
+                    <%= registeredHomes.length %>
+                    <%= registeredHomes.length === 1 ? 'Property' : 'Properties' %>
+                </span>
+            </div>
+
+            <% if (registeredHomes.length === 0) { %>
+
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <div class="empty-state-icon">🏡</div>
+                    <h3>No Properties Yet</h3>
+                    <p>Your listings will appear here once you register your first home.</p>
+
+                    <a href="/host/add-home" class="primary-action">
+                        Add Your First Home
+                    </a>
+                </div>
+
+            <% } else { %>
+
+                <!-- Property Listings -->
+                <div class="host-home-grid">
+
+                    <% registeredHomes.forEach(home => { %>
+
+                        <article class="host-home-card">
+
+                            <!-- Property Image -->
+                            <div class="host-home-image-wrapper">
+                                <img
+                                    class="host-home-image"
+                                    src="/<%= home.photo %>"
+                                    alt="<%= home.houseName %>"
+                                    loading="lazy"
+                                >
+
+                                <span class="home-badge">
+                                    Your Listing
+                                </span>
+                            </div>
+
+                            <!-- Property Details -->
+                            <div class="host-home-content">
+
+                                <div class="host-home-title-row">
+                                    <h3><%= home.houseName %></h3>
+                                </div>
+
+                                <p class="home-location">
+                                    <span class="location-icon">📍</span>
+                                    <%= home.location %>
+                                </p>
+
+                                <!-- Price and Rating -->
+                                <div class="host-home-meta">
+
+                                    <div class="host-price">
+                                        <strong>₹<%= home.price %></strong>
+                                        <span>/ night</span>
+                                    </div>
+
+                                    <div class="host-rating">
+                                        <span>★</span>
+                                        <%= home.rating %>
+                                    </div>
+
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="host-home-actions">
+
+                                    <a
+                                        href="/host/edit-home/<%= home._id %>?editing=true"
+                                        class="edit-home-btn"
+                                    >
+                                        Edit Listing
+                                    </a>
+
+                                    <form
+                                        action="/host/delete-home/<%= home._id %>"
+                                        method="POST"
+                                        class="delete-home-form"
+                                    >
+                                        <button
+                                            type="submit"
+                                            class="delete-home-btn"
+                                        >
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<header class="navbar">
+
+    <!-- Logo -->
+    <a href="/" class="logo">
+        <span class="logo-icon">⌂</span>
+        <span class="logo-text">BookMyStay</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+
+        <% if (isLoggedIn) { %>
+
+            <!-- Guest Navigation -->
+            <% if (user && user.userType === 'guest') { %>
+                <a href="/" class="nav-link">Home</a>
+                <a href="/homes" class="nav-link">Explore</a>
+                <a href="/favourites" class="nav-link">Favourites</a>
+                <a href="/bookings" class="nav-link">Bookings</a>
+            <% } %>
+
+            <!-- Host Navigation -->
+            <% if (user && user.userType === 'host') { %>
+                <a href="/host/host-home-list" class="nav-link">My Homes</a>
+                <a href="/host/add-home" class="nav-link nav-add-home">+ Add Home</a>
+            <% } %>
+
+            <!-- Logout -->
+            <form action="/logout" method="POST" class="nav-logout-form">
+                <button type="submit" class="nav-logout-btn">Logout</button>
+            </form>
+
+        <% } else { %>
+
+            <!-- Logged Out Navigation -->
+            <a href="/" class="nav-link">Home</a>
+            <a href="/signup" class="nav-link">Sign Up</a>
+            <a href="/login" class="nav-link nav-login-btn">Login</a>
+
+        <% } %>
+
+    </nav>
+
+</header>
