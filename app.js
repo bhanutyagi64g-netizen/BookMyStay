@@ -1,4 +1,4 @@
-
+require('dotenv').config();
 const express = require("express");
 const path = require("path");
 const dns = require("dns");
@@ -9,7 +9,7 @@ const multer = require("multer");
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-const DB_PATH = "mongodb+srv://bhanutyagi64g_db_user:0nbW3KGlf32ZglDz@cluster0.4xzy8tl.mongodb.net/airbnb";
+const DB_PATH = process.env.MONGODB_URI;
 
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -87,7 +87,7 @@ app.use('/homes/uploads',express.static(path.join(rootDir,'uploads')))
 
 // Session
 app.use(session({
-  secret: "KnowledgeGate AI with Complete Coding",
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   store: store

@@ -2086,3 +2086,413 @@ input:focus-visible {
     }
 
 }
+
+
+
+
+
+
+/* =========================================================
+   🌿 BOOKMYSTAY - NATURE THEME
+   ========================================================= */
+
+:root {
+    --primary: #2F6B4F;
+    --primary-dark: #24543E;
+    --primary-light: #E8F1E8;
+
+    --text: #26352D;
+    --text-light: #68776D;
+
+    --border: #E3E8E0;
+    --background: #F7F5EF;
+    --surface: #F0F3EC;
+
+    --radius: 18px;
+    --radius-small: 12px;
+
+    --shadow: 0 8px 28px rgba(31, 73, 55, 0.07);
+    --shadow-hover: 0 16px 36px rgba(31, 73, 55, 0.13);
+}
+
+/* GLOBAL */
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+::selection {
+    background: #DCEBDD;
+    color: #24543E;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom-color: #DDE6DC;
+}
+
+.logo,
+.logo-text,
+.logo-icon {
+    color: var(--primary);
+}
+
+.nav-links a {
+    color: #26352D;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-add-home {
+    background: #E8F1E8;
+    color: var(--primary) !important;
+}
+
+.nav-add-home:hover {
+    background: #DCEBDD;
+}
+
+.nav-login-btn:hover {
+    border-color: var(--primary);
+}
+
+.nav-logout-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* HEADINGS */
+
+.dashboard-label {
+    color: var(--primary);
+}
+
+.section-view-all {
+    color: var(--primary);
+}
+
+.listing-count {
+    background: #E8F1E8;
+    color: var(--primary);
+}
+
+/* BUTTONS */
+
+.btn,
+.primary-action,
+.auth-btn,
+.detail-book-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.btn:hover,
+.primary-action:hover,
+.auth-btn:hover,
+.detail-book-btn:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 20px rgba(47, 107, 79, 0.18);
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(47, 107, 79, 0.25);
+    outline-offset: 3px;
+}
+
+/* HOMEPAGE */
+
+.homepage-heading,
+.homes-heading {
+    background: linear-gradient(
+        135deg,
+        #E4EEE3,
+        #F7F5EF,
+        #E9F0E6
+    );
+
+    border: 1px solid #DFE8DD;
+    border-radius: 24px;
+
+    box-shadow: 0 10px 30px rgba(31, 73, 55, 0.05);
+}
+
+.homepage-heading h1 span {
+    color: var(--primary);
+}
+
+.homepage-explore-btn {
+    background: var(--primary);
+}
+
+/* PROPERTY CARDS */
+
+.property-card,
+.host-home-card {
+    background: white;
+    border: 1px solid #E1E8DE;
+    border-radius: 18px;
+
+    box-shadow: 0 6px 22px rgba(31, 73, 55, 0.06);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.property-card:hover,
+.host-home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(31, 73, 55, 0.14);
+}
+
+.property-image-wrapper,
+.host-home-image-wrapper,
+.detail-image-container {
+    background: #E7ECE4;
+}
+
+.property-image,
+.host-home-image {
+    transition: transform 0.4s ease;
+}
+
+.property-card:hover .property-image,
+.host-home-card:hover .host-home-image {
+    transform: scale(1.04);
+}
+
+/* PROPERTY CONTENT */
+
+.property-title-row h3 {
+    color: var(--text);
+}
+
+.property-rating {
+    color: #26352D;
+}
+
+.home-location {
+    color: var(--text-light);
+}
+
+.property-price strong {
+    color: var(--primary-dark);
+}
+
+.property-view-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.property-view-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* BADGES */
+
+.home-badge {
+    background: white;
+    color: var(--primary);
+}
+
+.detail-badge {
+    background: #E8F1E8;
+    color: var(--primary);
+}
+
+/* FAVOURITES */
+
+.favourite-btn {
+    background: white;
+}
+
+.favourite-btn:hover {
+    background: #E8F1E8;
+}
+
+.favourite-icon {
+    color: var(--primary);
+}
+
+/* AUTHENTICATION */
+
+.auth-card,
+.detail-info {
+    background: white;
+    border: 1px solid #E1E8DE;
+    border-radius: 22px;
+
+    box-shadow: 0 12px 34px rgba(31, 73, 55, 0.08);
+}
+
+.form-group label {
+    color: #26352D;
+}
+
+.form-group input:not([type="checkbox"]):not([type="radio"]),
+.form-group textarea {
+    border-color: #D5DED5;
+    background: #FCFDFB;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9AA69D;
+}
+
+.auth-footer a {
+    color: var(--primary);
+}
+
+.auth-footer a:hover {
+    color: var(--primary-dark);
+}
+
+/* USER TYPE */
+
+.user-type-option {
+    background: white;
+    border: 1px solid #D5DED5;
+}
+
+.user-type-option:hover {
+    background: #E8F1E8;
+    border-color: var(--primary);
+}
+
+.user-type-option input,
+.terms-group input {
+    accent-color: var(--primary);
+}
+
+/* ADD / EDIT HOME */
+
+.home-form-card input[type="file"] {
+    background: var(--surface);
+}
+
+.home-form-card input[type="file"]::file-selector-button {
+    background: #E8F1E8;
+    color: var(--primary);
+}
+
+.home-form-card input[type="file"]::file-selector-button:hover {
+    background: #DCEBDD;
+}
+
+/* HOST DASHBOARD */
+
+.host-home-content {
+    background: white;
+}
+
+.host-price {
+    color: var(--primary);
+}
+
+.edit-home-btn {
+    background: #E8F1E8;
+    color: var(--primary);
+}
+
+.edit-home-btn:hover {
+    background: #DCEBDD;
+}
+
+.delete-home-btn {
+    background: white;
+    color: #A33B32;
+    border-color: #F0CACA;
+}
+
+/* HOME DETAILS */
+
+.detail-info {
+    background: white;
+}
+
+.detail-meta span {
+    color: #526258;
+}
+
+.detail-divider {
+    background: #E3E8E0;
+}
+
+.back-link {
+    color: #526258;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+    background: #F0F3EC;
+    border: 1px dashed #C8D7C8;
+    border-radius: 18px;
+}
+
+.empty-state h2,
+.empty-state h3 {
+    color: var(--text);
+}
+
+/* FAVOURITES */
+
+.remove-favourite-btn {
+    background: white;
+    color: #A33B32;
+}
+
+.remove-favourite-btn:hover {
+    background: #FFF0F0;
+}
+
+/* ANIMATIONS */
+
+.property-card,
+.host-home-card,
+.auth-card,
+.detail-info,
+.empty-state {
+    animation: fadeIn 0.4s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .homepage-heading,
+    .homes-heading {
+        border-radius: 18px;
+    }
+
+    .property-card,
+    .host-home-card {
+        border-radius: 16px;
+    }
+
+    .auth-card,
+    .detail-info {
+        border-radius: 18px;
+    }
+}
