@@ -1,8 +1,8 @@
-# 🏡 BookMyStay
+# BookMyStay
 
 BookMyStay is a full-stack home booking web application where users can explore available homes, view property details, save their favourite stays, and register as hosts to list their properties.
 
-## ✨ Features
+## Features
 
 - User authentication (Sign Up, Login and Logout)
 - Guest and Host roles
@@ -30,7 +30,7 @@ BookMyStay is a full-stack home booking web application where users can explore 
 - express-validator
 - Multer
 
-## ⚙️ Installation
+## Installation
 
 1. Clone the repository:
 
