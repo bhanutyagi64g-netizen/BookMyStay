@@ -16,7 +16,7 @@ BookMyStay is a full-stack home booking web application where users can explore 
 - Form validation
 - Responsive user interface
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - HTML
 - CSS
@@ -61,9 +61,5 @@ BookMyStay is a full-stack home booking web application where users can explore 
 6. Open your browser:
 
    http://localhost:3000
-
-## 👨‍💻 Author
-
-**Arihant Tyagi**
 
 GitHub: [bhanutyagi64g-netizen](https://github.com/bhanutyagi64g-netizen)
