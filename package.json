@@ -1,14 +1,14 @@
 {
-  "name": "ch10-airbnb-rev",
+  "name": "bookmystay",
   "version": "1.0.0",
-  "description": "",
+  "description": "Full-stack home booking web application",
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
