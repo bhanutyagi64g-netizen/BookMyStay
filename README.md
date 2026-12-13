@@ -1,5 +1,7 @@
 # BookMyStay
 
+🌐 **Live Demo:** https://bookmystay-9yup.onrender.com
+
 BookMyStay is a full-stack home booking web application where users can explore available homes, view property details, save their favourite stays, and register as hosts to list their properties.
 
 ## Features
@@ -60,6 +62,10 @@ BookMyStay is a full-stack home booking web application where users can explore 
 
 6. Open your browser:
 
+   ```text
    http://localhost:3000
+   ```
 
-GitHub: [bhanutyagi64g-netizen](https://github.com/bhanutyagi64g-netizen)
+## GitHub
+
+[ bhanutyagi64g-netizen](https://github.com/bhanutyagi64g-netizen)
